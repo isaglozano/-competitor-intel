@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitor Intel — HighLevel</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --surface2: #18181f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --muted: rgba(240,240,245,0.45);
+  --accent: #ff5c3a;
+  --accent2: #ff8c6b;
+  --green: #22d48f;
+  --amber: #f5a623;
+  --red: #ff4757;
+  --blue: #4a9eff;
+  --purple: #9b6dff;
+  --hl-orange: #ff6b2b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+.glow { position: fixed; top: -200px; left: 50%; transform: translateX(-50%); width: 600px; height: 400px; background: radial-gradient(ellipse, rgba(255,92,58,0.07) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+.wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 24px 60px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--hl-orange), #ff3e6c); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: #fff; }
+.logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+.logo-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.date-pill { font-size: 12px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; }
+.add-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; background: var(--accent); color: #fff; border: none; padding: 9px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+.add-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; transition: border-color 0.2s; }
+.stat-card:hover { border-color: var(--border2); }
+.stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.stat-val { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.stat-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.val-orange { color: var(--hl-orange); }
+.val-green { color: var(--green); }
+.val-red { color: var(--red); }
+.val-blue { color: var(--blue); }
+.main-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; margin-bottom: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.card-title { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.card-action { font-size: 12px; color: var(--accent); cursor: pointer; background: none; border: none; font-family: 'DM Sans', sans-serif; padding: 0; transition: color 0.2s; }
+.card-action:hover { color: var(--accent2); }
+.comp-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: all 0.15s; }
+.comp-item:last-child { border-bottom: none; padding-bottom: 0; }
+.comp-item:first-child { padding-top: 0; }
+.comp-item:hover { padding-left: 6px; }
+.comp-avatar { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; flex-shrink: 0; letter-spacing: 0.05em; }
+.comp-body { flex: 1; min-width: 0; }
+.comp-name { font-weight: 500; font-size: 14px; margin-bottom: 2px; }
+.comp-focus { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.comp-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.heat-dots { display: flex; gap: 3px; }
+.heat-dot { width: 6px; height: 6px; border-radius: 50%; }
+.badge { font-size: 10px; font-weight: 500; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; }
+.badge-high { background: rgba(255,71,87,0.15); color: var(--red); }
+.badge-med { background: rgba(245,166,35,0.15); color: var(--amber); }
+.badge-low { background: rgba(34,212,143,0.15); color: var(--green); }
+.alert-item { display: flex; gap: 12px; padding: 12px; background: var(--surface2); border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border); transition: background 0.15s; }
+.alert-item:last-child { margin-bottom: 0; }
+.alert-item:hover { background: #1e1e28; border-color: var(--border2); }
+.alert-pip { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.alert-text { font-size: 13px; line-height: 1.5; margin-bottom: 4px; }
+.alert-meta { font-size: 11px; color: var(--muted); }
+.bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.ch-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ch-item:last-child { border-bottom: none; }
+.ch-name { font-size: 12px; color: var(--muted); width: 120px; flex-shrink: 0; }
+.ch-track { flex: 1; height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.ch-fill { height: 100%; border-radius: 2px; }
+.ch-pct { font-size: 11px; color: var(--muted); width: 28px; text-align: right; }
+.msg-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.msg-item:last-child { border-bottom: none; }
+.msg-comp { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.msg-text { font-size: 12px; line-height: 1.5; margin-bottom: 5px; }
+.msg-tag { font-size: 10px; font-weight: 500; padding: 2px 7px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em; }
+.chart-area { display: flex; align-items: flex-end; gap: 6px; height: 80px; margin-bottom: 6px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.bar-block { width: 100%; border-radius: 4px 4px 0 0; }
+.bar-lbl { font-size: 10px; color: var(--muted); margin-top: 5px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal { background: var(--surface); border: 1px solid var(--border2); border-radius: 16px; padding: 28px; width: 520px; max-width: 92vw; transform: translateY(16px); transition: transform 0.2s; }
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+.form-group { margin-bottom: 14px; }
+.form-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px; display: block; }
+.form-select, .form-input, .form-textarea { width: 100%; background: var(--surface2); border: 1px solid var(--border2); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 10px 14px; border-radius: 8px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+.form-select:focus, .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-row { display: flex; gap: 12px; }
+.form-row .form-group { flex: 1; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.btn-cancel { font-family: 'DM Sans', sans-serif; font-size: 13px; background: transparent; color: var(--muted); border: 1px solid var(--border2); padding: 9px 18px; border-radius: 8px; cursor: pointer; }
+.btn-cancel:hover { color: var(--text); }
+.btn-save { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; background: var(--accent); color: #fff; border: none; padding: 9px 22px; border-radius: 8px; cursor: pointer; }
+.btn-save:hover { background: var(--accent2); }
+.brief-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.brief-label { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.brief-desc { font-size: 13px; color: var(--muted); }
+.brief-btn { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; background: transparent; color: var(--text); border: 1px solid var(--border2); padding: 10px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.brief-btn:hover { border-color: var(--accent); color: var(--accent); }
+.empty { font-size: 12px; color: var(--muted); text-align: center; padding: 24px 0; line-height: 1.8; }
+.toast { position: fixed; bottom: 28px; right: 28px; z-index: 200; background: #111; border: 1px solid var(--green); color: var(--green); font-size: 13px; padding: 12px 20px; border-radius: 10px; transform: translateY(16px); opacity: 0; transition: all 0.3s; pointer-events: none; }
+.toast.show { transform: translateY(0); opacity: 1; }
+@media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } .bottom-grid { grid-template-columns: 1fr; } .stats-row { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-mark">HL</div>
+      <div>
+        <div class="logo-text">Competitor Intel</div>
+        <div class="logo-sub">HighLevel Brand Strategy</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="date-pill" id="date-pill"></div>
+      <button class="add-btn" onclick="openModal()">+ Log Signal</button>
+    </div>
+  </header>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-label">Total signals</div><div class="stat-val val-orange" id="stat-total">0</div><div class="stat-note">logged this week</div></div>
+    <div class="stat-card"><div class="stat-label">High priority</div><div class="stat-val val-red" id="stat-high">0</div><div class="stat-note">need attention</div></div>
+    <div class="stat-card"><div class="stat-label">Ad changes</div><div class="stat-val val-blue" id="stat-ads">0</div><div class="stat-note">new creatives spotted</div></div>
+    <div class="stat-card"><div class="stat-label">Messaging shifts</div><div class="stat-val val-green" id="stat-msg">0</div><div class="stat-note">language changes</div></div>
+  </div>
+  <div class="main-grid">
+    <div class="card">
+      <div class="card-head"><span class="card-title">Competitor activity</span><button class="card-action" onclick="generateBrief()">Generate brief ↗</button></div>
+      <div id="comp-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Recent alerts</span><button class="card-action" onclick="clearAlerts()">Clear all</button></div>
+      <div id="alerts-list"></div>
+    </div>
+  </div>
+  <div class="bottom-grid">
+    <div class="card"><div class="card-head"><span class="card-title">Channel activity</span></div><div id="channels-list"></div></div>
+    <div class="card"><div class="card-head"><span class="card-title">Messaging detected</span></div><div id="msg-list"></div></div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">Signal volume</span></div>
+      <div class="chart-area" id="chart-area"></div>
+      <div style="display:flex;gap:6px" id="chart-labels"></div>
+    </div>
+  </div>
+  <div class="brief-bar">
+    <div><div class="brief-label">Weekly strategic brief</div><div class="brief-desc">Paste your signals into Claude and get a full strategic analysis for HighLevel.</div></div>
+    <button class="brief-btn" onclick="generateBrief()">Generate weekly brief ↗</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal" onclick="handleOverlay(event)">
+  <div class="modal">
+    <div class="modal-title">Log a new signal</div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Competitor</label><select class="form-select" id="f-comp"><option>HubSpot</option><option>Salesforce</option><option>ActiveCampaign</option><option>Keap</option><option>Lovable</option></select></div>
+      <div class="form-group"><label class="form-label">Type</label><select class="form-select" id="f-type"><option>Ad</option><option>Social</option><option>Messaging</option><option>Pricing</option><option>Feature</option><option>Other</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Channel</label><select class="form-select" id="f-channel"><option>Meta / Instagram</option><option>Google Ads</option><option>YouTube</option><option>LinkedIn</option><option>TikTok</option><option>Organic / Blog</option><option>Website</option><option>Email</option></select></div>
+      <div class="form-group"><label class="form-label">Priority</label><select class="form-select" id="f-priority"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">What did you observe?</label><textarea class="form-textarea" id="f-note" placeholder="Describe what you saw — new ad copy, a different headline, a pricing change, a new post..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveSignal()">Save signal</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Signal saved</div>
+
+<script>
+const CX = [
+  {id:"HubSpot",        i:"HS", c:"#ff6b2b", bg:"rgba(255,107,43,0.12)",  f:"AI-first CRM — Loop Marketing push"},
+  {id:"Salesforce",     i:"SF", c:"#4a9eff", bg:"rgba(74,158,255,0.12)",  f:"Einstein AI — enterprise automation"},
+  {id:"ActiveCampaign", i:"AC", c:"#356ae6", bg:"rgba(53,106,230,0.12)",  f:"Email automation for SMBs"},
+  {id:"Keap",           i:"KP", c:"#9b6dff", bg:"rgba(155,109,255,0.12)", f:"Small biz CRM — pipeline tools"},
+  {id:"Lovable",        i:"LV", c:"#ff4d8f", bg:"rgba(255,77,143,0.12)",  f:"AI app builder — no-code push"},
+];
+const CH = ["Meta / Instagram","Google Ads","YouTube","LinkedIn","TikTok","Organic / Blog"];
+const CHC = ["#4a9eff","#22d48f","#ff4757","#9b6dff","#ff4d8f","#f5a623"];
+const CC = {HubSpot:"#ff6b2b",Salesforce:"#4a9eff",ActiveCampaign:"#356ae6",Keap:"#9b6dff",Lovable:"#ff4d8f"};
+const TC = {HubSpot:{bg:"rgba(255,107,43,0.15)",c:"#ff8c6b"},Salesforce:{bg:"rgba(74,158,255,0.15)",c:"#4a9eff"},ActiveCampaign:{bg:"rgba(53,106,230,0.15)",c:"#7a9eff"},Keap:{bg:"rgba(155,109,255,0.15)",c:"#9b6dff"},Lovable:{bg:"rgba(255,77,143,0.15)",c:"#ff4d8f"}};
+const DN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+function load(){try{return JSON.parse(localStorage.getItem("hl-intel")||"[]")}catch{return[]}}
+function save(d){localStorage.setItem("hl-intel",JSON.stringify(d))}
+function week(data){const n=new Date(),s=new Date(n);s.setDate(n.getDate()-n.getDay());s.setHours(0,0,0,0);return data.filter(d=>new Date(d.date)>=s)}
+
+function renderAll(){
+  const data=load(), w=week(data);
+  document.getElementById("date-pill").textContent=new Date().toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  document.getElementById("stat-total").textContent=w.length;
+  document.getElementById("stat-high").textContent=w.filter(d=>d.priority==="high").length;
+  document.getElementById("stat-ads").textContent=w.filter(d=>d.type==="Ad").length;
+  document.getElementById("stat-msg").textContent=w.filter(d=>d.type==="Messaging").length;
+  renderComps(data); renderAlerts(data); renderChannels(w); renderMsg(data); renderChart(w);
+}
+
+function renderComps(data){
+  const el=document.getElementById("comp-list"); el.innerHTML="";
+  CX.forEach(c=>{
+    const s=data.filter(d=>d.comp===c.id), r=s.slice(-5);
+    const hi=s.filter(d=>d.priority==="high").length;
+    const t=hi>0?"high":s.length>3?"med":"low";
+    const tl=t==="high"?"High":t==="med"?"Active":"Low";
+    const dots=[0,1,2,3,4].map(i=>{const x=r[i],bg=x?(x.priority==="high"?"#ff4757":x.priority==="medium"?"#f5a623":"#22d48f"):"rgba(255,255,255,0.08)";return`<div class="heat-dot" style="background:${bg}"></div>`;}).join("");
+    const div=document.createElement("div"); div.className="comp-item";
+    div.innerHTML=`<div class="comp-avatar" style="background:${c.bg};color:${c.c}">${c.i}</div><div class="comp-body"><div class="comp-name">${c.id}</div><div class="comp-focus">${c.f} &mdash; ${s.length} signal${s.length!==1?"s":""}</div></div><div class="comp-right"><div class="heat-dots">${dots}</div><span class="badge badge-${t}">${tl}</span></div>`;
+    div.onclick=()=>{const lines=s.map(x=>`[${new Date(x.date).toLocaleDateString()}] ${x.type} on ${x.channel}: ${x.note}`).join("\n");openClaude(`Here are all signals logged for ${c.id}:\n\n${lines||"No signals yet."}\n\nAnalyze what ${c.id} is doing strategically, identify the patterns, and tell me how HighLevel should respond.`);};
+    el.appendChild(div);
+  });
+}
+
+function renderAlerts(data){
+  const el=document.getElementById("alerts-list"), r=[...data].reverse().slice(0,6);
+  if(!r.length){el.innerHTML=`<div class="empty">No signals yet.<br>Click "+ Log Signal" to add your first observation.</div>`;return;}
+  el.innerHTML="";
+  r.forEach(s=>{
+    const col=s.priority==="high"?"#ff4757":s.priority==="medium"?"#f5a623":"#22d48f";
+    const div=document.createElement("div"); div.className="alert-item";
+    div.innerHTML=`<div class="alert-pip" style="background:${col}"></div><div><div class="alert-text"><strong>${s.comp}</strong> — ${s.type}: ${s.note}</div><div class="alert-meta">${s.channel} &middot; ${new Date(s.date).toLocaleDateString("en-US",{month:"short",day:"numeric"})}</div></div>`;
+    el.appendChild(div);
+  });
+}
+
+function renderChannels(w){
+  const el=document.getElementById("channels-list"); el.innerHTML="";
+  const tot=w.length||1;
+  CH.forEach((ch,i)=>{
+    const ct=w.filter(d=>d.channel===ch).length, pct=Math.round((ct/tot)*100);
+    const div=document.createElement("div"); div.className="ch-item";
+    div.innerHTML=`<span class="ch-name">${ch}</span><div class="ch-track"><div class="ch-fill" style="width:${pct}%;background:${CHC[i]}"></div></div><span class="ch-pct">${pct}%</span>`;
+    el.appendChild(div);
+  });
+}
+
+function renderMsg(data){
+  const el=document.getElementById("msg-list"), msgs=data.filter(d=>d.type==="Messaging").slice(-5).reverse();
+  if(!msgs.length){el.innerHTML=`<div class="empty">No messaging shifts logged yet.</div>`;return;}
+  el.innerHTML="";
+  msgs.forEach(m=>{
+    const tc=TC[m.comp]||{bg:"rgba(255,255,255,0.1)",c:"#fff"};
+    const div=document.createElement("div"); div.className="msg-item";
+    div.innerHTML=`<div class="msg-comp">${m.comp}</div><div class="msg-text">${m.note}</div><span class="msg-tag" style="background:${tc.bg};color:${tc.c}">${m.channel}</span>`;
+    el.appendChild(div);
+  });
+}
+
+function renderChart(w){
+  const ce=document.getElementById("chart-area"), le=document.getElementById("chart-labels");
+  ce.innerHTML=""; le.innerHTML="";
+  const now=new Date(), days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(now.getDate()-(6-i));return d;});
+  const counts=days.map(d=>w.filter(s=>new Date(s.date).toDateString()===d.toDateString()).length);
+  const mx=Math.max(...counts,1);
+  days.forEach((d,i)=>{
+    const h=counts[i]>0?Math.max(10,Math.round((counts[i]/mx)*72)):4;
+    const bg=counts[i]>0?(CC[w.find(s=>new Date(s.date).toDateString()===d.toDateString())?.comp]||"#ff6b2b"):"rgba(255,255,255,0.06)";
+    const col=document.createElement("div"); col.className="bar-col";
+    col.innerHTML=`<div class="bar-block" style="height:${h}px;background:${bg}"></div>`;
+    ce.appendChild(col);
+    const lbl=document.createElement("div"); lbl.className="bar-col";
+    lbl.innerHTML=`<span class="bar-lbl">${DN[d.getDay()]}</span>`;
+    le.appendChild(lbl);
+  });
+}
+
+function openModal(){document.getElementById("modal").classList.add("open");document.getElementById("f-note").focus();}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+function handleOverlay(e){if(e.target===document.getElementById("modal"))closeModal();}
+
+function saveSignal(){
+  const note=document.getElementById("f-note").value.trim();
+  if(!note){document.getElementById("f-note").focus();return;}
+  const data=load();
+  data.push({comp:document.getElementById("f-comp").value,type:document.getElementById("f-type").value,channel:document.getElementById("f-channel").value,priority:document.getElementById("f-priority").value,note,date:new Date().toISOString()});
+  save(data); document.getElementById("f-note").value=""; closeModal(); showToast("Signal saved"); renderAll();
+}
+
+function clearAlerts(){if(!confirm("Clear all signals? This cannot be undone."))return;save([]);renderAll();}
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2500);}
+
+function openClaude(prompt){window.open(`https://claude.ai/new?q=${encodeURIComponent(prompt)}`,"_blank");}
+
+function generateBrief(){
+  const data=load(), w=week(data);
+  if(!w.length){alert("No signals logged this week yet. Add some observations first using the + Log Signal button.");return;}
+  const lines=w.map(s=>`[${s.comp}] ${s.type} on ${s.channel} (${s.priority} priority): ${s.note}`).join("\n");
+  openClaude(`Here are all the competitor signals I logged this week for HighLevel brand strategy:\n\n${lines}\n\nPlease give me:\n1. A summary of what each competitor did this week\n2. The most important patterns or shifts you notice\n3. What this means for HighLevel positioning\n4. 3 specific actions HighLevel should take in response\n\nBe direct and specific. No fluff.`);
+}
+
+renderAll();
+</script>
+</body>
+</html>
